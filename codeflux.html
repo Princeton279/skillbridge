@@ -1,0 +1,3766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="skillBridge helps you discover jobs and internships that match your skills, find your skill gaps, and follow a personalized learning roadmap.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌉</text></svg>">
+
+    <title>skillBridge | Find Opportunities. Build Skills.</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Inter, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f6f8fc;
+            color: #111827;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* =========================
+           DARK MODE
+        ========================== */
+
+        body.dark {
+            background: #0b1120;
+            color: #e5e7eb;
+        }
+
+        body.dark .navbar {
+            background: rgba(17,24,39,0.9);
+            border-bottom: 1px solid #1f2937;
+        }
+
+        body.dark .logo span {
+            color: #e5e7eb;
+        }
+
+        body.dark .nav-links a {
+            color: #cbd5e1;
+        }
+
+        body.dark .login-btn {
+            background: #111827;
+            border-color: #374151;
+            color: #e5e7eb;
+        }
+
+        body.dark .hero {
+            background:
+                radial-gradient(circle at 20% 10%, #1e1b4b 0, transparent 35%),
+                radial-gradient(circle at 85% 10%, #1e3a8a 0, transparent 30%),
+                #0b1120;
+        }
+
+        body.dark .hero p {
+            color: #9ca3af;
+        }
+
+        body.dark .secondary-btn {
+            background: #111827;
+            color: #e5e7eb;
+            border-color: #374151;
+        }
+
+        body.dark .hero-dashboard,
+        body.dark .stats,
+        body.dark .search-panel,
+        body.dark .job-card,
+        body.dark .course-card,
+        body.dark .roadmap,
+        body.dark .analysis-result {
+            background: #111827;
+            border-color: #1f2937;
+            color: #e5e7eb;
+        }
+
+        body.dark .match-card {
+            background: #0b1120;
+        }
+
+        body.dark .company-name,
+        body.dark .course-card p,
+        body.dark .step-content p,
+        body.dark .section-heading p,
+        body.dark .stat p,
+        body.dark .course-info {
+            color: #9ca3af;
+        }
+
+        body.dark .meta-tag {
+            background: #1f2937;
+            color: #d1d5db;
+        }
+
+        body.dark .save-btn {
+            background: #1f2937;
+            color: #e5e7eb;
+        }
+
+        body.dark .search-panel input,
+        body.dark .search-panel select {
+            background: #0b1120;
+            border-color: #374151;
+            color: #e5e7eb;
+        }
+
+        body.dark .stats {
+            border-top: 1px solid #1f2937;
+            border-bottom: 1px solid #1f2937;
+        }
+
+        /* toggle switch */
+
+        .theme-toggle {
+            width: 44px;
+            height: 26px;
+            border-radius: 30px;
+            background: #e5e7eb;
+            border: none;
+            position: relative;
+            margin-left: 10px;
+        }
+
+        .theme-toggle::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: white;
+            transition: 0.25s;
+        }
+
+        body.dark .theme-toggle {
+            background: #4f46e5;
+        }
+
+        body.dark .theme-toggle::after {
+            left: 21px;
+        }
+
+        /* =========================
+           ACCESSIBILITY CONTROLS
+        ========================== */
+
+        .a11y-controls {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        body.dark .a11y-controls {
+            border-color: #374151;
+        }
+
+        .a11y-controls button {
+            border: none;
+            background: white;
+            padding: 8px 10px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        body.dark .a11y-controls button {
+            background: #111827;
+            color: #e5e7eb;
+        }
+
+        .a11y-controls button.active {
+            background: #4f46e5;
+            color: white;
+        }
+
+        body.contrast-mode {
+            filter: contrast(1.25) saturate(1.1);
+        }
+
+        body.contrast-mode .job-card,
+        body.contrast-mode .course-card,
+        body.contrast-mode .hero-dashboard {
+            border-width: 2px;
+            border-color: #111827;
+        }
+
+        /* =========================
+           CONFETTI
+        ========================== */
+
+        .confetti-piece {
+            position: fixed;
+            top: -20px;
+            width: 8px;
+            height: 14px;
+            z-index: 1500;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(105vh) rotate(540deg);
+                opacity: 0.4;
+            }
+        }
+
+        /* =========================
+           MARKET TREND CHART
+        ========================== */
+
+        .trend-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin: 18px 0 10px;
+            color: #4b5563;
+        }
+
+        body.dark .trend-title {
+            color: #9ca3af;
+        }
+
+        .trend-row {
+            display: grid;
+            grid-template-columns: 90px 1fr 1fr;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 11px;
+        }
+
+        .trend-bar-bg {
+            height: 7px;
+            border-radius: 20px;
+            background: #e5e7eb;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .trend-bar-fill {
+            height: 100%;
+            border-radius: 20px;
+            width: 0%;
+            transition: width 0.8s ease;
+        }
+
+        .trend-bar-fill.market {
+            background: #94a3b8;
+        }
+
+        .trend-bar-fill.mine {
+            background: linear-gradient(90deg,#16a34a,#4ade80);
+        }
+
+        .trend-legend {
+            display: flex;
+            gap: 14px;
+            font-size: 11px;
+            color: #6b7280;
+            margin-top: 6px;
+        }
+
+        .trend-legend span::before {
+            content: "●";
+            margin-right: 4px;
+        }
+
+        .trend-legend .lg-market::before { color: #94a3b8; }
+        .trend-legend .lg-mine::before { color: #16a34a; }
+
+        /* =========================
+           DOWNLOAD REPORT BUTTON
+        ========================== */
+
+        .report-btn {
+            margin-top: 14px;
+            width: 100%;
+            border: none;
+            background: #111827;
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================== */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid #e5e7eb;
+            transition: background 0.3s, border 0.3s;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            height: 72px;
+            padding: 0 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #4f46e5;
+        }
+
+        .logo span {
+            color: #111827;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            color: #4b5563;
+        }
+
+        .nav-links a:hover {
+            color: #4f46e5;
+        }
+
+        .nav-links a.active-link {
+            color: #4f46e5;
+            position: relative;
+        }
+
+        .nav-links a.active-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -22px;
+            height: 2px;
+            background: #4f46e5;
+        }
+
+        /* =========================
+           BACK TO TOP
+        ========================== */
+
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid #e5e7eb;
+            color: #4f46e5;
+            font-size: 18px;
+            font-weight: 800;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            z-index: 1050;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        body.dark .back-to-top {
+            background: #111827;
+            border-color: #1f2937;
+            color: #a5b4fc;
+        }
+
+        .login-btn {
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: 1px solid #d1d5db;
+            background: white;
+            font-weight: 600;
+        }
+
+        .signup-btn {
+            padding: 11px 18px;
+            border-radius: 10px;
+            border: none;
+            background: #4f46e5;
+            color: white;
+            font-weight: 700;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 25px;
+            background: none;
+            border: none;
+        }
+
+        /* =========================
+           HERO
+        ========================== */
+
+        .hero {
+            padding: 85px 20px 75px;
+            background:
+                radial-gradient(circle at 20% 10%, #e0e7ff 0, transparent 35%),
+                radial-gradient(circle at 85% 10%, #dbeafe 0, transparent 30%),
+                #f8fafc;
+            transition: background 0.3s;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 30px;
+            background: #eef2ff;
+            color: #4f46e5;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 5vw, 70px);
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #4f46e5;
+        }
+
+        .hero p {
+            max-width: 600px;
+            color: #6b7280;
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn {
+            border: none;
+            background: #4f46e5;
+            color: white;
+            padding: 15px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 15px;
+            box-shadow: 0 10px 25px rgba(79,70,229,0.2);
+        }
+
+        .secondary-btn {
+            background: white;
+            color: #111827;
+            border: 1px solid #d1d5db;
+            padding: 15px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+        }
+
+        /* Hero Dashboard */
+
+        .hero-dashboard {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 24px;
+            padding: 22px;
+            box-shadow: 0 25px 60px rgba(15,23,42,0.1);
+            transition: background 0.3s, border 0.3s;
+        }
+
+        .dashboard-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .profile-mini {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #4f46e5;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-weight: 800;
+        }
+
+        .profile-mini small {
+            color: #6b7280;
+        }
+
+        .match-card {
+            border-radius: 18px;
+            background: #f8fafc;
+            padding: 18px;
+            margin-bottom: 15px;
+            transition: background 0.3s;
+        }
+
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .match-score {
+            color: #16a34a;
+            font-weight: 800;
+        }
+
+        .progress {
+            width: 100%;
+            height: 9px;
+            border-radius: 20px;
+            background: #e5e7eb;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #4f46e5;
+            border-radius: 20px;
+            width: 0%;
+            transition: width 1s ease;
+        }
+
+        /* =========================
+           STATS
+        ========================== */
+
+        .stats {
+            padding: 30px 20px;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+            border-bottom: 1px solid #e5e7eb;
+            transition: background 0.3s, border 0.3s;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 20px;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .stat h3 {
+            font-size: 32px;
+            color: #4f46e5;
+        }
+
+        .stat p {
+            color: #6b7280;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        /* =========================
+           SECTION
+        ========================== */
+
+        .section {
+            padding: 85px 20px;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: #6b7280;
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           SCROLL REVEAL
+        ========================== */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================
+           SKILL ANALYZER
+        ========================== */
+
+        .analyzer {
+            background: #111827;
+            border-radius: 26px;
+            padding: 35px;
+            color: white;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+        }
+
+        .analyzer h2 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .analyzer p {
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .skill-input-box {
+            background: white;
+            border-radius: 14px;
+            padding: 12px;
+
+            display: flex;
+            gap: 10px;
+        }
+
+        .skill-input-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 15px;
+            padding: 10px;
+        }
+
+        .skill-input-box button {
+            border: none;
+            background: #4f46e5;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 9px;
+            font-weight: 700;
+        }
+
+        .skills-list {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .skill-tag {
+            background: #312e81;
+            border: 1px solid #4f46e5;
+            padding: 7px 10px;
+            border-radius: 30px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .skill-tag .remove-skill {
+            cursor: pointer;
+            font-weight: 800;
+            opacity: 0.7;
+        }
+
+        .skill-tag .remove-skill:hover {
+            opacity: 1;
+        }
+
+        .analysis-result {
+            background: white;
+            color: #111827;
+            border-radius: 20px;
+            padding: 24px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .analysis-result h3 {
+            margin-bottom: 18px;
+        }
+
+        .career-match {
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            transition: background 0.3s;
+        }
+
+        .career-match-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .green {
+            color: #16a34a;
+            font-weight: 800;
+        }
+
+        .orange {
+            color: #d97706;
+            font-weight: 800;
+        }
+
+        /* Skill gap bars */
+
+        .gap-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin: 18px 0 10px;
+            color: #4b5563;
+        }
+
+        body.dark .gap-title {
+            color: #9ca3af;
+        }
+
+        .gap-row {
+            display: grid;
+            grid-template-columns: 110px 1fr 34px;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 9px;
+            font-size: 12px;
+        }
+
+        .gap-bar-bg {
+            height: 8px;
+            border-radius: 20px;
+            background: #e5e7eb;
+            overflow: hidden;
+        }
+
+        .gap-bar-fill {
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(90deg,#4f46e5,#7c3aed);
+            width: 0%;
+            transition: width 0.8s ease;
+        }
+
+        /* =========================
+           GAMIFICATION
+        ========================== */
+
+        .xp-bar-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 18px;
+            padding: 14px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        body.dark .xp-bar-wrap {
+            background: #0b1120;
+        }
+
+        .xp-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg,#facc15,#f97316);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .xp-info {
+            flex: 1;
+        }
+
+        .xp-info .xp-label {
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .xp-track {
+            height: 8px;
+            border-radius: 20px;
+            background: #e5e7eb;
+            overflow: hidden;
+        }
+
+        .xp-fill {
+            height: 100%;
+            background: linear-gradient(90deg,#facc15,#f97316);
+            border-radius: 20px;
+            width: 0%;
+            transition: width 0.6s ease;
+        }
+
+        .badges-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .badge-chip {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 30px;
+            background: #eef2ff;
+            color: #4338ca;
+            opacity: 0.35;
+            filter: grayscale(1);
+        }
+
+        .badge-chip.earned {
+            opacity: 1;
+            filter: none;
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        /* =========================
+           SEARCH
+        ========================== */
+
+        .search-panel {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            padding: 18px;
+
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 12px;
+            margin-bottom: 30px;
+            transition: background 0.3s, border 0.3s;
+        }
+
+        .search-panel input,
+        .search-panel select {
+            border: 1px solid #d1d5db;
+            padding: 13px 14px;
+            border-radius: 10px;
+            outline: none;
+            background: white;
+        }
+
+        .search-panel button {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 0 22px;
+            font-weight: 700;
+        }
+
+        /* =========================
+           JOB CARDS
+        ========================== */
+
+        .job-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+        }
+
+        .job-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            padding: 22px;
+
+            transition: transform 0.25s, box-shadow 0.25s, background 0.3s, border 0.3s;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        }
+
+        .company-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .company-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #eef2ff;
+            color: #4f46e5;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-weight: 800;
+        }
+
+        .save-btn {
+            border: none;
+            background: #f8fafc;
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+            font-size: 18px;
+        }
+
+        .job-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .company-name {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .job-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin: 17px 0;
+        }
+
+        .meta-tag {
+            background: #f3f4f6;
+            color: #4b5563;
+            padding: 6px 9px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .job-bottom {
+            border-top: 1px solid #e5e7eb;
+            padding-top: 15px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .match-pill {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 6px 9px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .match-pill.low {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .apply-btn {
+            border: none;
+            background: #111827;
+            color: white;
+            padding: 9px 13px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        /* =========================
+           COURSES
+        ========================== */
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+        }
+
+        .course-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            padding: 23px;
+            transition: background 0.3s, border 0.3s;
+        }
+
+        .course-source {
+            color: #4f46e5;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .course-card h3 {
+            font-size: 20px;
+            margin-bottom: 9px;
+        }
+
+        .course-card p {
+            color: #6b7280;
+            line-height: 1.5;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .course-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 17px;
+        }
+
+        .learn-btn {
+            width: 100%;
+            border: none;
+            background: #eef2ff;
+            color: #4338ca;
+            padding: 11px;
+            border-radius: 9px;
+            font-weight: 700;
+        }
+
+        /* =========================
+           ROADMAP
+        ========================== */
+
+        .roadmap {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 24px;
+            padding: 35px;
+            transition: background 0.3s, border 0.3s;
+        }
+
+        .roadmap-step {
+            display: flex;
+            gap: 20px;
+            position: relative;
+            padding-bottom: 30px;
+        }
+
+        .roadmap-step:last-child {
+            padding-bottom: 0;
+        }
+
+        .step-number {
+            min-width: 44px;
+            height: 44px;
+            background: #4f46e5;
+            color: white;
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-weight: 800;
+            z-index: 2;
+        }
+
+        .roadmap-step:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            left: 21px;
+            top: 44px;
+            width: 2px;
+            height: calc(100% - 20px);
+            background: #c7d2fe;
+        }
+
+        .step-content h3 {
+            margin-bottom: 7px;
+        }
+
+        .step-content p {
+            color: #6b7280;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        /* =========================
+           CTA
+        ========================== */
+
+        .cta {
+            margin-top: 30px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            border-radius: 25px;
+            padding: 55px 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            color: #ddd6fe;
+            margin-bottom: 25px;
+        }
+
+        .cta button {
+            background: white;
+            color: #4f46e5;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 10px;
+            font-weight: 800;
+        }
+
+        /* =========================
+           CHATBOT WIDGET
+        ========================== */
+
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            font-size: 24px;
+            box-shadow: 0 15px 35px rgba(79,70,229,0.35);
+            z-index: 1100;
+        }
+
+        .chatbot-window {
+            position: fixed;
+            bottom: 92px;
+            right: 24px;
+            width: 320px;
+            max-width: 90vw;
+            height: 420px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 25px 60px rgba(15,23,42,0.25);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1100;
+            border: 1px solid #e5e7eb;
+        }
+
+        .chatbot-window.open {
+            display: flex;
+        }
+
+        body.dark .chatbot-window {
+            background: #111827;
+            border-color: #1f2937;
+        }
+
+        .chatbot-header {
+            background: #4f46e5;
+            color: white;
+            padding: 14px 16px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .chatbot-body {
+            flex: 1;
+            padding: 14px;
+            overflow-y: auto;
+            font-size: 13px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chat-msg {
+            padding: 9px 12px;
+            border-radius: 12px;
+            max-width: 85%;
+            line-height: 1.4;
+        }
+
+        .chat-msg.bot {
+            background: #eef2ff;
+            color: #312e81;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-msg.user {
+            background: #4f46e5;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chatbot-input {
+            display: flex;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        body.dark .chatbot-input {
+            border-color: #1f2937;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            border: none;
+            padding: 12px;
+            outline: none;
+            font-size: 13px;
+            background: transparent;
+            color: inherit;
+        }
+
+        .chatbot-input button {
+            border: none;
+            background: #4f46e5;
+            color: white;
+            padding: 0 16px;
+            font-weight: 700;
+        }
+
+        .chat-quick {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 0 14px 12px;
+        }
+
+        .chat-quick button {
+            font-size: 11px;
+            padding: 6px 9px;
+            border-radius: 20px;
+            border: 1px solid #d1d5db;
+            background: white;
+            color: #4b5563;
+            font-weight: 600;
+        }
+
+        body.dark .chat-quick button {
+            background: #0b1120;
+            border-color: #374151;
+            color: #d1d5db;
+        }
+
+        /* =========================
+           AUTH MODAL (demo login)
+        ========================== */
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15,23,42,0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1300;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            width: 380px;
+            max-width: 100%;
+            box-shadow: 0 30px 70px rgba(15,23,42,0.3);
+        }
+
+        body.dark .modal-box {
+            background: #111827;
+            color: #e5e7eb;
+        }
+
+        .modal-box h3 {
+            margin-bottom: 6px;
+            font-size: 22px;
+        }
+
+        .modal-box p {
+            color: #6b7280;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .modal-box input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            outline: none;
+            font-size: 14px;
+            background: transparent;
+            color: inherit;
+        }
+
+        body.dark .modal-box input {
+            border-color: #374151;
+        }
+
+        .modal-box button.primary-btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .modal-close {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: #6b7280;
+            cursor: pointer;
+        }
+
+        .user-chip {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px 7px 7px;
+            border-radius: 30px;
+            background: #eef2ff;
+            font-weight: 700;
+            font-size: 13px;
+            color: #4338ca;
+        }
+
+        .user-chip .avatar {
+            width: 26px;
+            height: 26px;
+            font-size: 12px;
+        }
+
+        body.dark .user-chip {
+            background: #1f2937;
+            color: #c7d2fe;
+        }
+
+        /* =========================
+           TOAST NOTIFICATIONS
+        ========================== */
+
+        .toast-stack {
+            position: fixed;
+            top: 90px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1400;
+        }
+
+        .toast {
+            background: #111827;
+            color: white;
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+            transform: translateX(120%);
+            transition: transform 0.35s ease;
+            max-width: 260px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        /* =========================
+           RESUME SKILL EXTRACTOR
+        ========================== */
+
+        .resume-box {
+            margin-top: 22px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .resume-box textarea {
+            width: 100%;
+            min-height: 80px;
+            border-radius: 12px;
+            border: none;
+            padding: 12px;
+            font-size: 13px;
+            font-family: inherit;
+            resize: vertical;
+            margin-top: 10px;
+        }
+
+        .resume-box .learn-btn {
+            margin-top: 10px;
+            background: #4f46e5;
+            color: white;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            background: #111827;
+            color: white;
+            padding: 60px 20px 30px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-brand p {
+            color: #9ca3af;
+            line-height: 1.6;
+            margin-top: 15px;
+            max-width: 350px;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 15px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #9ca3af;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .copyright {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid #374151;
+            color: #9ca3af;
+            font-size: 13px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media(max-width: 950px) {
+
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            .analyzer {
+                grid-template-columns: 1fr;
+            }
+
+            .job-grid,
+            .course-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .search-panel {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .search-panel button {
+                padding: 13px;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width: 650px) {
+
+            .nav-links,
+            .login-btn,
+            .signup-btn {
+                display: none;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .hero {
+                padding-top: 60px;
+            }
+
+            .hero h1 {
+                font-size: 44px;
+            }
+
+            .section {
+                padding: 60px 15px;
+            }
+
+            .section-heading h2 {
+                font-size: 31px;
+            }
+
+            .job-grid,
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-panel {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .analyzer {
+                padding: 22px;
+            }
+
+            .cta h2 {
+                font-size: 30px;
+            }
+
+            .chatbot-window {
+                width: 88vw;
+                right: 6vw;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================== -->
+
+<nav class="navbar">
+
+    <div class="nav-container">
+
+        <div class="logo">
+            skill<span>Bridge</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#opportunities">Opportunities</a>
+            <a href="#skills">Skill Analyzer</a>
+            <a href="#courses">Courses</a>
+            <a href="#roadmap">Career Roadmap</a>
+        </div>
+
+        <div style="display:flex;align-items:center;">
+            <button class="login-btn" id="loginBtn">Login</button>
+            <button class="signup-btn" id="signupBtn" style="margin-left:10px;">Get Started</button>
+            <div class="user-chip" id="userChip">
+                <div class="avatar" id="userChipAvatar">U</div>
+                <span id="userChipName">User</span>
+            </div>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode"></button>
+            <div class="a11y-controls">
+                <button id="fontDecrease" title="Decrease text size">A-</button>
+                <button id="fontIncrease" title="Increase text size">A+</button>
+                <button id="contrastToggle" title="High contrast mode">◐</button>
+            </div>
+        </div>
+
+        <button class="menu-btn">☰</button>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================== -->
+
+<section class="hero">
+
+    <div class="hero-container">
+
+        <div>
+
+            <div class="badge">
+                🚀 AI-Powered Career Discovery
+            </div>
+
+            <h1>
+                Turn your <span>skills</span> into opportunities.
+            </h1>
+
+            <p>
+                Discover jobs and internships that match your skills,
+                identify what you're missing, and get a personalized
+                learning path to become job-ready.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button
+                    class="primary-btn"
+                    onclick="document.getElementById('skills').scrollIntoView()">
+                    Analyze My Skills
+                </button>
+
+                <button
+                    class="secondary-btn"
+                    onclick="document.getElementById('opportunities').scrollIntoView()">
+                    Explore Opportunities
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- HERO DASHBOARD -->
+
+        <div class="hero-dashboard">
+
+            <div class="dashboard-top">
+
+                <div class="profile-mini">
+
+                    <div class="avatar">
+                        U
+                    </div>
+
+                    <div>
+                        <strong>Your Career Dashboard</strong>
+                        <br>
+                        <small>Personalized recommendations</small>
+                    </div>
+
+                </div>
+
+                <span class="green" id="heroOverallMatch">
+                    --%
+                </span>
+
+            </div>
+
+
+            <div class="match-card">
+
+                <div class="match-header">
+                    <strong>Frontend Developer</strong>
+                    <span class="match-score" id="heroMatch1">--% Match</span>
+                </div>
+
+                <div class="progress">
+                    <div
+                        class="progress-bar"
+                        id="heroBar1"
+                        style="width:0%">
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="match-card">
+
+                <div class="match-header">
+                    <strong>React Intern</strong>
+                    <span class="match-score" id="heroMatch2">--% Match</span>
+                </div>
+
+                <div class="progress">
+                    <div
+                        class="progress-bar"
+                        id="heroBar2"
+                        style="width:0%">
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="match-card">
+
+                <div class="match-header">
+                    <strong>Next Skill To Learn</strong>
+                    <span>🎯</span>
+                </div>
+
+                <strong id="heroNextSkill">React.js</strong>
+
+                <p style="color:#6b7280;margin-top:5px;font-size:13px;">
+                    Could unlock more opportunities
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     STATS
+========================== -->
+
+<section class="stats">
+
+    <div class="stats-container">
+
+        <div class="stat">
+            <h3>10K+</h3>
+            <p>Opportunities</p>
+        </div>
+
+        <div class="stat">
+            <h3>500+</h3>
+            <p>Courses</p>
+        </div>
+
+        <div class="stat">
+            <h3>95%</h3>
+            <p>Skill Matching</p>
+        </div>
+
+        <div class="stat">
+            <h3>1 Platform</h3>
+            <p>For Your Career Journey</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     SKILL ANALYZER
+========================== -->
+
+<section class="section reveal" id="skills">
+
+    <div class="section-container">
+
+        <div class="section-heading">
+
+            <h2>Discover Your Best Career Matches</h2>
+
+            <p>
+                Enter your skills and let skillBridge identify
+                career opportunities and the skills you should
+                learn next — matching now updates live as you type.
+            </p>
+
+        </div>
+
+
+        <div class="analyzer">
+
+            <div>
+
+                <h2>Analyze Your Skills</h2>
+
+                <p>
+                    Add the skills you already know.
+                    Our recommendation engine will compare them
+                    with available opportunities in real time.
+                </p>
+
+                <div class="skill-input-box">
+
+                    <input
+                        id="skillInput"
+                        type="text"
+                        placeholder="Example: Python, React, Excel">
+
+                    <button onclick="addSkill()">
+                        Add
+                    </button>
+
+                </div>
+
+                <div
+                    class="skills-list"
+                    id="skillsList">
+
+                </div>
+
+                <!-- RESUME/BIO SKILL EXTRACTOR -->
+                <div class="resume-box">
+                    <strong style="font-size:14px;">📄 Or paste your resume / bio text</strong>
+                    <textarea id="resumeInput" placeholder="Paste a paragraph about yourself, e.g. 'I know Python, Excel and have used Figma for a college project...'"></textarea>
+                    <button class="learn-btn" onclick="extractSkillsFromResume()">
+                        Auto-Extract Skills
+                    </button>
+                </div>
+
+                <!-- GAMIFICATION: XP + BADGES -->
+                <div class="xp-bar-wrap">
+                    <div class="xp-badge" id="xpLevelIcon">🥉</div>
+                    <div class="xp-info">
+                        <div class="xp-label">
+                            <span id="xpLevelText">Level 1 · Skill Rookie</span>
+                            <span id="xpCountText">0 XP</span>
+                        </div>
+                        <div class="xp-track">
+                            <div class="xp-fill" id="xpFill" style="width:0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="badges-row" id="badgesRow">
+                    <span class="badge-chip" data-badge="starter">🌱 First Skill</span>
+                    <span class="badge-chip" data-badge="fiveSkills">🧠 5 Skills Added</span>
+                    <span class="badge-chip" data-badge="highMatch">🎯 90%+ Match Found</span>
+                    <span class="badge-chip" data-badge="allRounder">🏆 3+ Career Matches</span>
+                </div>
+
+            </div>
+
+
+            <div class="analysis-result">
+
+                <h3>
+                    🎯 Recommended Career Paths
+                </h3>
+
+                <div id="careerMatchesList">
+                    <!-- filled live by JS -->
+                </div>
+
+                <div class="gap-title">
+                    📊 Skill Gap — Frontend Developer
+                </div>
+
+                <div id="skillGapList">
+                    <!-- filled live by JS -->
+                </div>
+
+                <div style="
+                    margin-top:20px;
+                    padding:14px;
+                    border-radius:12px;
+                    background:#eef2ff;
+                    color:#4338ca;
+                    font-size:13px;
+                " id="nextSkillBox">
+
+                    💡 <strong>Recommended next skill:</strong>
+
+                    <span id="nextSkillText">Add a skill to get started</span>
+
+                </div>
+
+                <div class="trend-title">
+                    📈 Your Skills vs Market Demand
+                </div>
+
+                <div id="trendList">
+                    <!-- filled live by JS -->
+                </div>
+
+                <div class="trend-legend">
+                    <span class="lg-market">Market demand</span>
+                    <span class="lg-mine">You have it</span>
+                </div>
+
+                <button class="report-btn" onclick="downloadReport()">
+                    ⬇ Download My Career Report
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     OPPORTUNITIES
+========================== -->
+
+<section
+    class="section reveal"
+    id="opportunities"
+    style="background:white">
+
+    <div class="section-container">
+
+        <div class="section-heading">
+
+            <h2>Opportunities Matching Your Skills</h2>
+
+            <p>
+                Search jobs and internships based on your
+                skills, experience, and preferences.
+            </p>
+
+        </div>
+
+
+        <div class="search-panel">
+
+            <input
+                id="jobSearch"
+                type="text"
+                placeholder="Search job, skill or company">
+
+            <select id="jobType">
+
+                <option value="all">
+                    All Types
+                </option>
+
+                <option value="job">
+                    Full-time Job
+                </option>
+
+                <option value="internship">
+                    Internship
+                </option>
+
+            </select>
+
+
+            <select id="locationFilter">
+
+                <option value="all">
+                    All Locations
+                </option>
+
+                <option value="remote">
+                    Remote
+                </option>
+
+                <option value="india">
+                    India
+                </option>
+
+            </select>
+
+
+            <button onclick="filterJobs()">
+                Search
+            </button>
+
+        </div>
+
+
+        <div
+            class="job-grid"
+            id="jobGrid">
+
+
+            <!-- JOB 1 -->
+
+            <div
+                class="job-card"
+                data-type="job"
+                data-location="remote"
+                data-search="frontend developer react javascript"
+                data-required="html,css,javascript,react">
+
+                <div class="company-row">
+
+                    <div class="company-logo">
+                        T
+                    </div>
+
+                    <button
+                        class="save-btn"
+                        onclick="saveJob(this)">
+                        ♡
+                    </button>
+
+                </div>
+
+                <h3>
+                    Frontend Developer
+                </h3>
+
+                <div class="company-name">
+                    TechNova Solutions
+                </div>
+
+                <div class="job-meta">
+
+                    <span class="meta-tag">
+                        Remote
+                    </span>
+
+                    <span class="meta-tag">
+                        Full-time
+                    </span>
+
+                    <span class="meta-tag">
+                        ₹6-10 LPA
+                    </span>
+
+                </div>
+
+                <div class="job-bottom">
+
+                    <span class="match-pill job-match-pill">
+                        --% Match
+                    </span>
+
+                    <button class="apply-btn">
+                        View Job
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- JOB 2 -->
+
+            <div
+                class="job-card"
+                data-type="internship"
+                data-location="india"
+                data-search="react developer internship javascript"
+                data-required="html,css,javascript,react,git">
+
+                <div class="company-row">
+
+                    <div class="company-logo">
+                        A
+                    </div>
+
+                    <button
+                        class="save-btn"
+                        onclick="saveJob(this)">
+                        ♡
+                    </button>
+
+                </div>
+
+                <h3>
+                    React Developer Intern
+                </h3>
+
+                <div class="company-name">
+                    Alpha Digital
+                </div>
+
+                <div class="job-meta">
+
+                    <span class="meta-tag">
+                        Bengaluru
+                    </span>
+
+                    <span class="meta-tag">
+                        Internship
+                    </span>
+
+                    <span class="meta-tag">
+                        ₹15K/month
+                    </span>
+
+                </div>
+
+                <div class="job-bottom">
+
+                    <span class="match-pill job-match-pill">
+                        --% Match
+                    </span>
+
+                    <button class="apply-btn">
+                        View Job
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- JOB 3 -->
+
+            <div
+                class="job-card"
+                data-type="job"
+                data-location="india"
+                data-search="python developer backend django"
+                data-required="python,django,sql,git">
+
+                <div class="company-row">
+
+                    <div class="company-logo">
+                        P
+                    </div>
+
+                    <button
+                        class="save-btn"
+                        onclick="saveJob(this)">
+                        ♡
+                    </button>
+
+                </div>
+
+                <h3>
+                    Python Developer
+                </h3>
+
+                <div class="company-name">
+                    PixelWorks
+                </div>
+
+                <div class="job-meta">
+
+                    <span class="meta-tag">
+                        Delhi
+                    </span>
+
+                    <span class="meta-tag">
+                        Full-time
+                    </span>
+
+                    <span class="meta-tag">
+                        ₹5-8 LPA
+                    </span>
+
+                </div>
+
+                <div class="job-bottom">
+
+                    <span class="match-pill job-match-pill">
+                        --% Match
+                    </span>
+
+                    <button class="apply-btn">
+                        View Job
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- JOB 4 -->
+
+            <div
+                class="job-card"
+                data-type="internship"
+                data-location="remote"
+                data-search="data analyst python excel sql"
+                data-required="python,excel,sql">
+
+                <div class="company-row">
+
+                    <div class="company-logo">
+                        D
+                    </div>
+
+                    <button
+                        class="save-btn"
+                        onclick="saveJob(this)">
+                        ♡
+                    </button>
+
+                </div>
+
+                <h3>
+                    Data Analyst Intern
+                </h3>
+
+                <div class="company-name">
+                    DataSphere
+                </div>
+
+                <div class="job-meta">
+
+                    <span class="meta-tag">
+                        Remote
+                    </span>
+
+                    <span class="meta-tag">
+                        Internship
+                    </span>
+
+                    <span class="meta-tag">
+                        ₹18K/month
+                    </span>
+
+                </div>
+
+                <div class="job-bottom">
+
+                    <span class="match-pill job-match-pill">
+                        --% Match
+                    </span>
+
+                    <button class="apply-btn">
+                        View Job
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- JOB 5 -->
+
+            <div
+                class="job-card"
+                data-type="job"
+                data-location="india"
+                data-search="ui ux designer figma"
+                data-required="figma,ui,ux">
+
+                <div class="company-row">
+
+                    <div class="company-logo">
+                        U
+                    </div>
+
+                    <button
+                        class="save-btn"
+                        onclick="saveJob(this)">
+                        ♡
+                    </button>
+
+                </div>
+
+                <h3>
+                    UI/UX Designer
+                </h3>
+
+                <div class="company-name">
+                    DesignCraft
+                </div>
+
+                <div class="job-meta">
+
+                    <span class="meta-tag">
+                        Mumbai
+                    </span>
+
+                    <span class="meta-tag">
+                        Full-time
+                    </span>
+
+                    <span class="meta-tag">
+                        ₹4-7 LPA
+                    </span>
+
+                </div>
+
+                <div class="job-bottom">
+
+                    <span class="match-pill job-match-pill">
+                        --% Match
+                    </span>
+
+                    <button class="apply-btn">
+                        View Job
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- JOB 6 -->
+
+            <div
+                class="job-card"
+                data-type="internship"
+                data-location="remote"
+                data-search="digital marketing seo social media"
+                data-required="seo,marketing,social media">
+
+                <div class="company-row">
+
+                    <div class="company-logo">
+                        M
+                    </div>
+
+                    <button
+                        class="save-btn"
+                        onclick="saveJob(this)">
+                        ♡
+                    </button>
+
+                </div>
+
+                <h3>
+                    Digital Marketing Intern
+                </h3>
+
+                <div class="company-name">
+                    MarketGrow
+                </div>
+
+                <div class="job-meta">
+
+                    <span class="meta-tag">
+                        Remote
+                    </span>
+
+                    <span class="meta-tag">
+                        Internship
+                    </span>
+
+                    <span class="meta-tag">
+                        ₹12K/month
+                    </span>
+
+                </div>
+
+                <div class="job-bottom">
+
+                    <span class="match-pill job-match-pill">
+                        --% Match
+                    </span>
+
+                    <button class="apply-btn">
+                        View Job
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     COURSES
+========================== -->
+
+<section
+    class="section reveal"
+    id="courses">
+
+    <div class="section-container">
+
+        <div class="section-heading">
+
+            <h2>Skills You Should Learn Next</h2>
+
+            <p>
+                Close your skill gap with courses selected
+                according to your career goals.
+            </p>
+
+        </div>
+
+
+        <div class="course-grid">
+
+
+            <div class="course-card">
+
+                <div class="course-source">
+                    FREE • YouTube
+                </div>
+
+                <h3>
+                    JavaScript Fundamentals
+                </h3>
+
+                <p>
+                    Learn variables, functions, DOM,
+                    events, ES6 and modern JavaScript.
+                </p>
+
+                <div class="course-info">
+
+                    <span>
+                        ⏱ 12 hours
+                    </span>
+
+                    <span>
+                        ⭐ Beginner
+                    </span>
+
+                </div>
+
+                <button class="learn-btn">
+                    Start Learning
+                </button>
+
+            </div>
+
+
+            <div class="course-card">
+
+                <div class="course-source">
+                    FREE • freeCodeCamp
+                </div>
+
+                <h3>
+                    React.js Development
+                </h3>
+
+                <p>
+                    Build modern web applications using
+                    React components, hooks and APIs.
+                </p>
+
+                <div class="course-info">
+
+                    <span>
+                        ⏱ 20 hours
+                    </span>
+
+                    <span>
+                        ⭐ Intermediate
+                    </span>
+
+                </div>
+
+                <button class="learn-btn">
+                    Start Learning
+                </button>
+
+            </div>
+
+
+            <div class="course-card">
+
+                <div class="course-source">
+                    FREE • Microsoft Learn
+                </div>
+
+                <h3>
+                    Git & GitHub
+                </h3>
+
+                <p>
+                    Learn version control and collaboration
+                    skills used by modern development teams.
+                </p>
+
+                <div class="course-info">
+
+                    <span>
+                        ⏱ 6 hours
+                    </span>
+
+                    <span>
+                        ⭐ Beginner
+                    </span>
+
+                </div>
+
+                <button class="learn-btn">
+                    Start Learning
+                </button>
+
+            </div>
+
+
+            <div class="course-card">
+
+                <div class="course-source">
+                    FREE • Kaggle
+                </div>
+
+                <h3>
+                    Python for Data Analysis
+                </h3>
+
+                <p>
+                    Learn Python, Pandas and data analysis
+                    fundamentals for entry-level roles.
+                </p>
+
+                <div class="course-info">
+
+                    <span>
+                        ⏱ 15 hours
+                    </span>
+
+                    <span>
+                        ⭐ Beginner
+                    </span>
+
+                </div>
+
+                <button class="learn-btn">
+                    Start Learning
+                </button>
+
+            </div>
+
+
+            <div class="course-card">
+
+                <div class="course-source">
+                    FREE • Google
+                </div>
+
+                <h3>
+                    Digital Marketing
+                </h3>
+
+                <p>
+                    Learn SEO, social media marketing,
+                    analytics and online advertising basics.
+                </p>
+
+                <div class="course-info">
+
+                    <span>
+                        ⏱ 10 hours
+                    </span>
+
+                    <span>
+                        ⭐ Beginner
+                    </span>
+
+                </div>
+
+                <button class="learn-btn">
+                    Start Learning
+                </button>
+
+            </div>
+
+
+            <div class="course-card">
+
+                <div class="course-source">
+                    FREE • Coursera
+                </div>
+
+                <h3>
+                    UI/UX Design Fundamentals
+                </h3>
+
+                <p>
+                    Learn user research, wireframing,
+                    prototyping and design thinking.
+                </p>
+
+                <div class="course-info">
+
+                    <span>
+                        ⏱ 14 hours
+                    </span>
+
+                    <span>
+                        ⭐ Beginner
+                    </span>
+
+                </div>
+
+                <button class="learn-btn">
+                    Start Learning
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ROADMAP
+========================== -->
+
+<section
+    class="section reveal"
+    id="roadmap"
+    style="background:white">
+
+    <div class="section-container">
+
+        <div class="section-heading">
+
+            <h2>Your Personalized Career Roadmap</h2>
+
+            <p>
+                A clear step-by-step path from your current
+                skills to your target career.
+            </p>
+
+        </div>
+
+
+        <div class="roadmap">
+
+            <div class="roadmap-step">
+
+                <div class="step-number">
+                    1
+                </div>
+
+                <div class="step-content">
+
+                    <h3>
+                        Analyze Your Current Skills
+                    </h3>
+
+                    <p>
+                        Tell us what you already know and
+                        we'll build your current skill profile.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="roadmap-step">
+
+                <div class="step-number">
+                    2
+                </div>
+
+                <div class="step-content">
+
+                    <h3>
+                        Find Your Skill Gaps
+                    </h3>
+
+                    <p>
+                        Compare your skills with real
+                        job requirements to discover
+                        what employers are looking for.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="roadmap-step">
+
+                <div class="step-number">
+                    3
+                </div>
+
+                <div class="step-content">
+
+                    <h3>
+                        Learn the Missing Skills
+                    </h3>
+
+                    <p>
+                        Receive personalized course
+                        recommendations from trusted learning sources.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="roadmap-step">
+
+                <div class="step-number">
+                    4
+                </div>
+
+                <div class="step-content">
+
+                    <h3>
+                        Build Your Portfolio
+                    </h3>
+
+                    <p>
+                        Complete projects that prove your
+                        skills and improve your employability.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="roadmap-step">
+
+                <div class="step-number">
+                    5
+                </div>
+
+                <div class="step-content">
+
+                    <h3>
+                        Apply to Matched Opportunities
+                    </h3>
+
+                    <p>
+                        Apply to jobs and internships that
+                        match your updated skill profile.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="cta">
+
+            <h2>
+                Ready to build your career?
+            </h2>
+
+            <p>
+                Stop randomly applying. Start applying smarter.
+            </p>
+
+            <button
+                onclick="document.getElementById('skills').scrollIntoView()">
+
+                Build My Career Path
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================== -->
+
+<footer>
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+
+            <div class="logo" style="color:#818cf8;">
+                skill<span style="color:white;">
+                    Bridge
+                </span>
+            </div>
+
+            <p>
+                Helping people turn their existing skills
+                into better career opportunities through
+                personalized recommendations.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>
+                Platform
+            </h4>
+
+            <a href="#opportunities">
+                Jobs
+            </a>
+
+            <a href="#opportunities">
+                Internships
+            </a>
+
+            <a href="#courses">
+                Courses
+            </a>
+
+            <a href="#roadmap">
+                Career Roadmap
+            </a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>
+                Resources
+            </h4>
+
+            <a href="#">
+                Resume Builder
+            </a>
+
+            <a href="#">
+                Portfolio Builder
+            </a>
+
+            <a href="#">
+                Interview Prep
+            </a>
+
+            <a href="#">
+                Career Tips
+            </a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>
+                Company
+            </h4>
+
+            <a href="#">
+                About
+            </a>
+
+            <a href="#">
+                Contact
+            </a>
+
+            <a href="#">
+                Privacy
+            </a>
+
+            <a href="#">
+                Terms
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 skillBridge. Built for better career opportunities.
+
+    </div>
+
+</footer>
+
+
+<!-- =========================
+     AUTH MODAL (demo login/signup)
+========================== -->
+
+<div class="modal-overlay" id="authModal">
+    <div class="modal-box">
+        <button class="modal-close" id="authModalClose">✕</button>
+        <h3 id="authModalTitle">Welcome back</h3>
+        <p id="authModalSubtitle">Login to save your skill profile for this session.</p>
+        <input id="authName" type="text" placeholder="Your name">
+        <input id="authEmail" type="email" placeholder="Email address">
+        <button class="primary-btn" onclick="submitAuth()">Continue</button>
+        <p style="text-align:center;margin-top:14px;font-size:12px;">
+            Demo login only — no real account is created.
+        </p>
+    </div>
+</div>
+
+<!-- =========================
+     TOAST NOTIFICATIONS
+========================== -->
+
+<div class="toast-stack" id="toastStack"></div>
+
+<!-- =========================
+     BACK TO TOP
+========================== -->
+
+<button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+
+
+<!-- =========================
+     CHATBOT WIDGET
+========================== -->
+
+<button class="chatbot-toggle" id="chatbotToggle">💬</button>
+
+<div class="chatbot-window" id="chatbotWindow">
+
+    <div class="chatbot-header">
+        🤖 Career Guide Bot
+    </div>
+
+    <div class="chatbot-body" id="chatbotBody">
+        <div class="chat-msg bot">
+            Hi! I'm your career guide. Tell me your goal or tap a quick option below 👇
+        </div>
+    </div>
+
+    <div class="chat-quick">
+        <button onclick="chatQuick('roadmap')">📍 My roadmap</button>
+        <button onclick="chatQuick('skill')">🎯 What to learn next</button>
+        <button onclick="chatQuick('jobs')">💼 Best-fit jobs</button>
+    </div>
+
+    <div class="chatbot-input">
+        <input id="chatbotInput" type="text" placeholder="Ask me anything...">
+        <button onclick="sendChat()">➤</button>
+    </div>
+
+</div>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================== -->
+
+<script>
+
+    /* ==========================
+       APP STATE
+       (in-memory only — resets on page reload,
+        since this preview environment can't use
+        browser storage)
+    =========================== */
+
+    const state = {
+        skills: ["Python", "HTML", "CSS"],
+        xp: 0,
+        badges: { starter: false, fiveSkills: false, highMatch: false, allRounder: false },
+        user: null,
+        authMode: "login"
+    };
+
+    // Known skill keywords the resume extractor looks for
+    const KNOWN_SKILLS = [
+        "python","html","css","javascript","react","django","sql","git",
+        "excel","figma","ui","ux","seo","marketing","social media","node",
+        "java","c++","photoshop","canva","typescript","mongodb","aws"
+    ];
+
+    // Career paths with the skills they require (lowercase)
+    const careerPaths = [
+        { name: "Frontend Developer", required: ["html","css","javascript","react"] },
+        { name: "Python Developer",   required: ["python","django","sql","git"] },
+        { name: "Data Analyst",       required: ["python","excel","sql"] },
+        { name: "UI/UX Designer",     required: ["figma","ui","ux"] },
+        { name: "Digital Marketer",   required: ["seo","marketing","social media"] }
+    ];
+
+    // Rough market demand % (illustrative, for the trend comparison chart)
+    const marketDemand = [
+        { skill: "JavaScript", pct: 88 },
+        { skill: "Python",     pct: 82 },
+        { skill: "SQL",        pct: 75 },
+        { skill: "React",      pct: 70 },
+        { skill: "Git",        pct: 65 },
+        { skill: "Excel",      pct: 60 }
+    ];
+
+
+    /* ==========================
+       ACCESSIBILITY CONTROLS
+    =========================== */
+
+    let fontStep = 0;
+
+    document.getElementById("fontIncrease").addEventListener("click", function() {
+        if (fontStep < 3) {
+            fontStep++;
+            document.documentElement.style.fontSize = (100 + fontStep * 10) + "%";
+        }
+    });
+
+    document.getElementById("fontDecrease").addEventListener("click", function() {
+        if (fontStep > -2) {
+            fontStep--;
+            document.documentElement.style.fontSize = (100 + fontStep * 10) + "%";
+        }
+    });
+
+    document.getElementById("contrastToggle").addEventListener("click", function() {
+        document.body.classList.toggle("contrast-mode");
+        this.classList.toggle("active");
+    });
+
+
+    /* ==========================
+       CONFETTI (fires once on 90%+ match)
+    =========================== */
+
+    let confettiFired = false;
+
+    function fireConfetti() {
+        const colors = ["#4f46e5", "#7c3aed", "#facc15", "#16a34a", "#f97316"];
+        for (let i = 0; i < 60; i++) {
+            const piece = document.createElement("div");
+            piece.className = "confetti-piece";
+            piece.style.left = Math.random() * 100 + "vw";
+            piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+            piece.style.animationDuration = (2 + Math.random() * 1.5) + "s";
+            piece.style.animationDelay = (Math.random() * 0.4) + "s";
+            document.body.appendChild(piece);
+            setTimeout(function() { piece.remove(); }, 4000);
+        }
+    }
+
+
+    /* ==========================
+       MARKET TREND CHART
+    =========================== */
+
+    function renderTrendChart() {
+        const mine = normalizedSkills();
+        const wrap = document.getElementById("trendList");
+        wrap.innerHTML = "";
+
+        marketDemand.forEach(function(item) {
+            const has = mine.includes(item.skill.toLowerCase());
+            const row = document.createElement("div");
+            row.className = "trend-row";
+            row.innerHTML =
+                '<span>' + item.skill + '</span>' +
+                '<div class="trend-bar-bg"><div class="trend-bar-fill market" style="width:' + item.pct + '%"></div></div>' +
+                '<div class="trend-bar-bg"><div class="trend-bar-fill mine" style="width:' + (has ? 100 : 0) + '%"></div></div>';
+            wrap.appendChild(row);
+        });
+    }
+
+
+    /* ==========================
+       DOWNLOAD CAREER REPORT
+    =========================== */
+
+    function downloadReport() {
+        const best = careerPaths
+            .map(function(c) { return { name: c.name, pct: matchPercent(c.required), missing: missingSkills(c.required) }; })
+            .sort(function(a, b) { return b.pct - a.pct; });
+
+        const lines = [];
+        lines.push("SKILLBRIDGE — CAREER REPORT");
+        lines.push("Generated: " + new Date().toLocaleDateString());
+        lines.push("");
+        lines.push("Your current skills: " + state.skills.join(", "));
+        lines.push("");
+        lines.push("Career Match Summary:");
+        best.forEach(function(c) {
+            lines.push("- " + c.name + ": " + c.pct + "% match" +
+                (c.missing.length ? " (missing: " + c.missing.join(", ") + ")" : " (fully matched!)"));
+        });
+        lines.push("");
+        lines.push("Level: " + document.getElementById("xpLevelText").textContent);
+        lines.push("XP: " + state.xp);
+
+        const blob = new Blob([lines.join("\n")], { type: "text/plain" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "skillbridge-career-report.txt";
+        a.click();
+        URL.revokeObjectURL(url);
+
+        showToast("📄 Report downloaded!");
+    }
+
+
+    /* ==========================
+       DARK MODE
+    =========================== */
+
+    const themeToggle = document.getElementById("themeToggle");
+
+    themeToggle.addEventListener("click", function() {
+        document.body.classList.toggle("dark");
+    });
+
+
+    /* ==========================
+       SCROLL REVEAL (Intersection Observer)
+    =========================== */
+
+    const revealObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+            }
+        });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(function(el) {
+        revealObserver.observe(el);
+    });
+
+
+    /* ==========================
+       SKILL MATCHING ENGINE
+    =========================== */
+
+    function normalizedSkills() {
+        return state.skills.map(function(s) { return s.toLowerCase().trim(); });
+    }
+
+    function matchPercent(required) {
+        const mine = normalizedSkills();
+        if (required.length === 0) return 0;
+        const matched = required.filter(function(r) { return mine.includes(r); });
+        return Math.round((matched.length / required.length) * 100);
+    }
+
+    function missingSkills(required) {
+        const mine = normalizedSkills();
+        return required.filter(function(r) { return !mine.includes(r); });
+    }
+
+    function recalcEverything() {
+        renderSkillTags();
+        renderCareerMatches();
+        renderSkillGap();
+        renderJobMatches();
+        renderHeroDashboard();
+        renderXP();
+        renderTrendChart();
+        checkBadges();
+
+        const bestPct = Math.max.apply(null, careerPaths.map(function(c) { return matchPercent(c.required); }));
+        if (bestPct >= 90 && !confettiFired) {
+            confettiFired = true;
+            fireConfetti();
+        }
+    }
+
+
+    /* ==========================
+       SKILL TAGS
+    =========================== */
+
+    function renderSkillTags() {
+        const skillList = document.getElementById("skillsList");
+        skillList.innerHTML = "";
+
+        state.skills.forEach(function(skill, index) {
+            const tag = document.createElement("span");
+            tag.className = "skill-tag";
+            tag.innerHTML = skill + ' <span class="remove-skill" data-index="' + index + '">✕</span>';
+            skillList.appendChild(tag);
+        });
+
+        skillList.querySelectorAll(".remove-skill").forEach(function(btn) {
+            btn.addEventListener("click", function() {
+                const idx = parseInt(this.getAttribute("data-index"));
+                state.skills.splice(idx, 1);
+                recalcEverything();
+            });
+        });
+    }
+
+    function addSkill() {
+        const input = document.getElementById("skillInput");
+        const skill = input.value.trim();
+
+        if (skill === "") {
+            alert("Please enter a skill.");
+            return;
+        }
+
+        state.skills.push(skill);
+        input.value = "";
+        recalcEverything();
+    }
+
+    document
+        .getElementById("skillInput")
+        .addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                addSkill();
+            }
+        });
+
+
+    /* ==========================
+       CAREER MATCH CARDS (live)
+    =========================== */
+
+    function renderCareerMatches() {
+        const wrap = document.getElementById("careerMatchesList");
+        wrap.innerHTML = "";
+
+        const scored = careerPaths
+            .map(function(c) { return { name: c.name, pct: matchPercent(c.required) }; })
+            .sort(function(a, b) { return b.pct - a.pct; })
+            .slice(0, 3);
+
+        scored.forEach(function(c) {
+            const div = document.createElement("div");
+            div.className = "career-match";
+            div.innerHTML =
+                '<div class="career-match-top">' +
+                    '<strong>' + c.name + '</strong>' +
+                    '<span class="' + (c.pct >= 60 ? "green" : "orange") + '">' + c.pct + '%</span>' +
+                '</div>' +
+                '<div class="progress"><div class="progress-bar" style="width:' + c.pct + '%"></div></div>';
+            wrap.appendChild(div);
+        });
+
+        // recommended next skill = most common missing skill across top match
+        const topCareer = careerPaths
+            .map(function(c) { return { name: c.name, pct: matchPercent(c.required), missing: missingSkills(c.required) }; })
+            .sort(function(a, b) { return b.pct - a.pct; })[0];
+
+        const nextSkillText = document.getElementById("nextSkillText");
+        if (topCareer && topCareer.missing.length > 0) {
+            nextSkillText.textContent = topCareer.missing.slice(0, 2).join(", ") + " (for " + topCareer.name + ")";
+        } else {
+            nextSkillText.textContent = "You're matched on your top career path 🎉";
+        }
+    }
+
+
+    /* ==========================
+       SKILL GAP BARS (for Frontend Developer)
+    =========================== */
+
+    function renderSkillGap() {
+        const gapWrap = document.getElementById("skillGapList");
+        gapWrap.innerHTML = "";
+
+        const target = careerPaths[0]; // Frontend Developer
+        const mine = normalizedSkills();
+
+        target.required.forEach(function(skill) {
+            const has = mine.includes(skill);
+            const row = document.createElement("div");
+            row.className = "gap-row";
+            row.innerHTML =
+                '<span>' + skill.charAt(0).toUpperCase() + skill.slice(1) + '</span>' +
+                '<div class="gap-bar-bg"><div class="gap-bar-fill" style="width:' + (has ? 100 : 15) + '%;' +
+                    (has ? "" : "background:#e5e7eb;") + '"></div></div>' +
+                '<span>' + (has ? "✅" : "❌") + '</span>';
+            gapWrap.appendChild(row);
+        });
+    }
+
+
+    /* ==========================
+       JOB FILTER + LIVE MATCH %
+    =========================== */
+
+    function renderJobMatches() {
+        const jobs = document.querySelectorAll(".job-card");
+        jobs.forEach(function(job) {
+            const required = job.getAttribute("data-required").split(",");
+            const pct = matchPercent(required);
+            const pill = job.querySelector(".job-match-pill");
+            pill.textContent = pct + "% Match";
+            pill.classList.toggle("low", pct < 60);
+        });
+    }
+
+    function filterJobs() {
+        const search = document.getElementById("jobSearch").value.toLowerCase();
+        const type = document.getElementById("jobType").value;
+        const location = document.getElementById("locationFilter").value;
+
+        const jobs = document.querySelectorAll(".job-card");
+
+        jobs.forEach(function(job) {
+            const jobSearch = job.getAttribute("data-search").toLowerCase();
+            const jobType = job.getAttribute("data-type");
+            const jobLocation = job.getAttribute("data-location");
+
+            const searchMatch = jobSearch.includes(search);
+            const typeMatch = type === "all" || jobType === type;
+            const locationMatch = location === "all" || jobLocation === location;
+
+            job.style.display = (searchMatch && typeMatch && locationMatch) ? "block" : "none";
+        });
+    }
+
+    document
+        .getElementById("jobSearch")
+        .addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                filterJobs();
+            }
+        });
+
+
+    /* ==========================
+       HERO DASHBOARD (live)
+    =========================== */
+
+    function renderHeroDashboard() {
+        const frontendPct = matchPercent(careerPaths[0].required);
+        const reactInternJob = document.querySelector('[data-search*="react developer internship"]');
+        const internPct = reactInternJob ? matchPercent(reactInternJob.getAttribute("data-required").split(",")) : 0;
+
+        document.getElementById("heroMatch1").textContent = frontendPct + "% Match";
+        document.getElementById("heroBar1").style.width = frontendPct + "%";
+
+        document.getElementById("heroMatch2").textContent = internPct + "% Match";
+        document.getElementById("heroBar2").style.width = internPct + "%";
+
+        const overall = Math.round((frontendPct + internPct) / 2);
+        document.getElementById("heroOverallMatch").textContent = overall + "%";
+
+        const missing = missingSkills(careerPaths[0].required);
+        document.getElementById("heroNextSkill").textContent = missing.length > 0 ? missing[0] : "You're all set!";
+    }
+
+
+    /* ==========================
+       GAMIFICATION: XP + BADGES
+    =========================== */
+
+    function renderXP() {
+        state.xp = state.skills.length * 15;
+        const level = Math.floor(state.xp / 60) + 1;
+        const xpInLevel = state.xp % 60;
+        const pct = Math.round((xpInLevel / 60) * 100);
+
+        const titles = ["Skill Rookie", "Skill Builder", "Skill Explorer", "Career Ready", "Skill Master"];
+        const icons = ["🥉", "🥈", "🥇", "💎", "👑"];
+        const idx = Math.min(level - 1, titles.length - 1);
+
+        document.getElementById("xpLevelText").textContent = "Level " + level + " · " + titles[idx];
+        document.getElementById("xpCountText").textContent = state.xp + " XP";
+        document.getElementById("xpFill").style.width = pct + "%";
+        document.getElementById("xpLevelIcon").textContent = icons[idx];
+    }
+
+    const badgeLabels = {
+        starter: "🌱 Badge unlocked: First Skill",
+        fiveSkills: "🧠 Badge unlocked: 5 Skills Added",
+        highMatch: "🎯 Badge unlocked: 90%+ Match Found",
+        allRounder: "🏆 Badge unlocked: 3+ Career Matches"
+    };
+
+    function checkBadges() {
+        const previous = Object.assign({}, state.badges);
+
+        state.badges.starter = state.skills.length >= 1;
+        state.badges.fiveSkills = state.skills.length >= 5;
+
+        const bestMatch = Math.max.apply(null, careerPaths.map(function(c) { return matchPercent(c.required); }));
+        state.badges.highMatch = bestMatch >= 90;
+
+        const goodMatches = careerPaths.filter(function(c) { return matchPercent(c.required) >= 50; }).length;
+        state.badges.allRounder = goodMatches >= 3;
+
+        document.querySelectorAll(".badge-chip").forEach(function(chip) {
+            const key = chip.getAttribute("data-badge");
+            chip.classList.toggle("earned", !!state.badges[key]);
+        });
+
+        // fire a toast for any newly-earned badge
+        Object.keys(state.badges).forEach(function(key) {
+            if (state.badges[key] && !previous[key]) {
+                showToast(badgeLabels[key]);
+            }
+        });
+    }
+
+
+    /* ==========================
+       TOAST NOTIFICATIONS
+    =========================== */
+
+    function showToast(text) {
+        const stack = document.getElementById("toastStack");
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        toast.textContent = text;
+        stack.appendChild(toast);
+
+        requestAnimationFrame(function() { toast.classList.add("show"); });
+
+        setTimeout(function() {
+            toast.classList.remove("show");
+            setTimeout(function() { toast.remove(); }, 400);
+        }, 3200);
+    }
+
+
+    /* ==========================
+       AUTH MODAL (demo login/signup)
+    =========================== */
+
+    const authModal = document.getElementById("authModal");
+    const authModalTitle = document.getElementById("authModalTitle");
+    const authModalSubtitle = document.getElementById("authModalSubtitle");
+
+    function openAuthModal(mode) {
+        state.authMode = mode;
+        authModalTitle.textContent = mode === "signup" ? "Create your account" : "Welcome back";
+        authModalSubtitle.textContent = mode === "signup"
+            ? "Sign up to save your skill profile for this session."
+            : "Login to save your skill profile for this session.";
+        authModal.classList.add("open");
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", function() { openAuthModal("login"); });
+    document.getElementById("signupBtn").addEventListener("click", function() { openAuthModal("signup"); });
+    document.getElementById("authModalClose").addEventListener("click", function() {
+        authModal.classList.remove("open");
+    });
+    authModal.addEventListener("click", function(e) {
+        if (e.target === authModal) authModal.classList.remove("open");
+    });
+
+    function submitAuth() {
+        const name = document.getElementById("authName").value.trim();
+        const email = document.getElementById("authEmail").value.trim();
+
+        if (name === "" || email === "") {
+            alert("Please enter your name and email (demo login — no real data is stored).");
+            return;
+        }
+
+        state.user = { name: name, email: email };
+        authModal.classList.remove("open");
+
+        document.getElementById("loginBtn").style.display = "none";
+        document.getElementById("signupBtn").style.display = "none";
+
+        const chip = document.getElementById("userChip");
+        chip.style.display = "flex";
+        document.getElementById("userChipName").textContent = name.split(" ")[0];
+        document.getElementById("userChipAvatar").textContent = name.charAt(0).toUpperCase();
+
+        showToast("👋 Welcome, " + name.split(" ")[0] + "! Your session is now active.");
+
+        document.getElementById("authName").value = "";
+        document.getElementById("authEmail").value = "";
+    }
+
+
+    /* ==========================
+       RESUME / BIO SKILL EXTRACTOR
+    =========================== */
+
+    function extractSkillsFromResume() {
+        const text = document.getElementById("resumeInput").value.toLowerCase();
+
+        if (text.trim() === "") {
+            alert("Paste some resume or bio text first.");
+            return;
+        }
+
+        const mine = normalizedSkills();
+        const found = KNOWN_SKILLS.filter(function(skill) {
+            return text.includes(skill) && !mine.includes(skill);
+        });
+
+        if (found.length === 0) {
+            showToast("No new skills found in that text — try adding more detail.");
+            return;
+        }
+
+        found.forEach(function(skill) {
+            state.skills.push(skill.charAt(0).toUpperCase() + skill.slice(1));
+        });
+
+        document.getElementById("resumeInput").value = "";
+        recalcEverything();
+        showToast("✨ Added " + found.length + " skill(s) from your resume: " + found.join(", "));
+    }
+
+
+    /* ==========================
+       SAVE JOB
+    =========================== */
+
+    function saveJob(button) {
+        if (button.innerHTML === "♡") {
+            button.innerHTML = "♥";
+            button.style.color = "#4f46e5";
+        } else {
+            button.innerHTML = "♡";
+            button.style.color = "";
+        }
+    }
+
+
+    /* ==========================
+       VIEW JOB / COURSE BUTTONS
+    =========================== */
+
+    document.querySelectorAll(".apply-btn").forEach(function(button) {
+        button.addEventListener("click", function() {
+            alert(
+                "Opportunity details would open here.\n\n" +
+                "In the final version, this button can redirect " +
+                "the user to the real job application."
+            );
+        });
+    });
+
+    document.querySelectorAll(".learn-btn").forEach(function(button) {
+        button.addEventListener("click", function() {
+            alert(
+                "Course link would open here.\n\n" +
+                "You can connect this button to " +
+                "YouTube, Coursera, freeCodeCamp, " +
+                "Kaggle or other course sources."
+            );
+        });
+    });
+
+
+    /* ==========================
+       MOBILE MENU
+    =========================== */
+
+    const menuBtn = document.querySelector(".menu-btn");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuBtn.addEventListener("click", function() {
+        if (navLinks.style.display === "flex") {
+            navLinks.style.display = "none";
+        } else {
+            navLinks.style.display = "flex";
+            navLinks.style.position = "absolute";
+            navLinks.style.top = "72px";
+            navLinks.style.left = "0";
+            navLinks.style.right = "0";
+            navLinks.style.background = "white";
+            navLinks.style.padding = "20px";
+            navLinks.style.flexDirection = "column";
+            navLinks.style.borderBottom = "1px solid #e5e7eb";
+        }
+    });
+
+    // Auto-close the mobile menu once a link is tapped
+    navLinks.querySelectorAll("a").forEach(function(link) {
+        link.addEventListener("click", function() {
+            if (window.innerWidth <= 650) {
+                navLinks.style.display = "none";
+            }
+        });
+    });
+
+
+    /* ==========================
+       ACTIVE NAV LINK ON SCROLL
+    =========================== */
+
+    const sectionIds = ["opportunities", "skills", "courses", "roadmap"];
+    const navAnchors = Array.from(navLinks.querySelectorAll("a"));
+
+    const navObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                navAnchors.forEach(function(a) {
+                    a.classList.toggle("active-link", a.getAttribute("href") === "#" + entry.target.id);
+                });
+            }
+        });
+    }, { rootMargin: "-40% 0px -50% 0px" });
+
+    sectionIds.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) navObserver.observe(el);
+    });
+
+
+    /* ==========================
+       BACK TO TOP
+    =========================== */
+
+    const backToTop = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", function() {
+        backToTop.classList.toggle("visible", window.scrollY > 500);
+    });
+
+    backToTop.addEventListener("click", function() {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+
+    /* ==========================
+       ESCAPE KEY CLOSES MODAL / CHATBOT
+    =========================== */
+
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape") {
+            document.getElementById("authModal").classList.remove("open");
+            document.getElementById("chatbotWindow").classList.remove("open");
+        }
+    });
+
+
+    /* ==========================
+       CHATBOT (rule-based, no backend)
+    =========================== */
+
+    const chatbotToggle = document.getElementById("chatbotToggle");
+    const chatbotWindow = document.getElementById("chatbotWindow");
+    const chatbotBody = document.getElementById("chatbotBody");
+    const chatbotInput = document.getElementById("chatbotInput");
+
+    chatbotToggle.addEventListener("click", function() {
+        chatbotWindow.classList.toggle("open");
+    });
+
+    function addChatMsg(text, who) {
+        const msg = document.createElement("div");
+        msg.className = "chat-msg " + who;
+        msg.textContent = text;
+        chatbotBody.appendChild(msg);
+        chatbotBody.scrollTop = chatbotBody.scrollHeight;
+    }
+
+    function botReply(userText) {
+        const text = userText.toLowerCase();
+        let reply = "";
+
+        if (text.includes("roadmap") || text.includes("plan")) {
+            reply = "Your roadmap: 1) Analyze skills 2) Find gaps 3) Learn missing skills 4) Build portfolio 5) Apply to matched jobs. Scroll to the Roadmap section for details!";
+        } else if (text.includes("skill") || text.includes("learn")) {
+            const missing = missingSkills(careerPaths[0].required);
+            reply = missing.length > 0
+                ? "Based on your current skills, I'd suggest learning: " + missing.join(", ") + ". Check the Courses section for free resources."
+                : "You're already matched on the top skill set — nice! Try exploring other career paths too.";
+        } else if (text.includes("job") || text.includes("opportunit")) {
+            const best = careerPaths
+                .map(function(c) { return { name: c.name, pct: matchPercent(c.required) }; })
+                .sort(function(a, b) { return b.pct - a.pct; })[0];
+            reply = "Your best-fit path right now is " + best.name + " at " + best.pct + "% match. Check the Opportunities section for live listings.";
+        } else if (text.includes("hi") || text.includes("hello") || text.includes("hey")) {
+            reply = "Hey there! Ask me about your roadmap, what skill to learn next, or which jobs fit you best.";
+        } else {
+            reply = "I can help with: your career roadmap, what skill to learn next, or which jobs best fit your current skills. Try one of the quick buttons below!";
+        }
+
+        setTimeout(function() { addChatMsg(reply, "bot"); }, 400);
+    }
+
+    function sendChat() {
+        const text = chatbotInput.value.trim();
+        if (text === "") return;
+        addChatMsg(text, "user");
+        chatbotInput.value = "";
+        botReply(text);
+    }
+
+    chatbotInput.addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            sendChat();
+        }
+    });
+
+    function chatQuick(type) {
+        const map = {
+            roadmap: "Show me my roadmap",
+            skill: "What should I learn next?",
+            jobs: "Which jobs best fit me?"
+        };
+        addChatMsg(map[type], "user");
+        botReply(map[type]);
+    }
+
+
+    /* ==========================
+       INITIAL RENDER
+    =========================== */
+
+    recalcEverything();
+
+</script>
+
+</body>
+</html>
+
